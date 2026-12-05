@@ -1,39 +1,134 @@
-<!-- frontend/index.html -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <title>SmartStock - Manajemen Stok UMKM</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartStock - Manajemen Stok & Penjualan UMKM</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+    .navbar-custom { background-color: #0F265C; }
+    .card-custom { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(15, 38, 92, 0.06); }
+    .btn-primary-custom { background-color: #2563EB; border-color: #2563EB; }
+    .btn-primary-custom:hover { background-color: #1D4ED8; }
+  </style>
 </head>
-<body class="bg-light">
-  <nav class="navbar navbar-dark px-4" style="background-color: #0F265C;">
-    <span class="navbar-brand fw-bold">SMARTSTOCK</span>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom px-4 py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold tracking-wide" href="index.html">SMARTSTOCK</a>
+      <div class="navbar-nav ms-auto gap-2">
+        <a class="nav-link active fw-semibold" href="index.html">Dashboard & Stok</a>
+        <a class="nav-link fw-semibold" href="members.html">Profil Anggota</a>
+      </div>
+    </div>
   </nav>
+
   <div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <div>
+        <h3 class="fw-bold mb-0">Dashboard Operasional UMKM</h3>
+        <small class="text-muted">Sistem Manajemen Inventaris & Transaksi Penjualan (Kelompok Imo)</small>
+      </div>
+      <span class="badge bg-success px-3 py-2">Live PaaS • Vercel</span>
+    </div>
+
+    <!-- Kartu Statistik -->
     <div class="row g-3 mb-4">
-      <div class="col-md-4"><div class="card p-3 shadow-sm"><h6>Total Produk</h6><h2 id="total-prod">0</h2></div></div>
-      <div class="col-md-4"><div class="card p-3 shadow-sm"><h6>Total Kategori</h6><h2 id="total-cat">0</h2></div></div>
-      <div class="col-md-4"><div class="card p-3 shadow-sm"><h6>Total Transaksi</h6><h2 id="total-trx">0</h2></div></div>
+      <div class="col-md-4">
+        <div class="card card-custom p-3">
+          <span class="text-muted small fw-semibold">TOTAL PRODUK</span>
+          <h2 class="fw-bold mt-1 mb-0 text-primary" id="total-prod">0</h2>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-custom p-3">
+          <span class="text-muted small fw-semibold">TOTAL KATEGORI</span>
+          <h2 class="fw-bold mt-1 mb-0" style="color:#0F265C;" id="total-cat">0</h2>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card card-custom p-3">
+          <span class="text-muted small fw-semibold">TOTAL TRANSAKSI</span>
+          <h2 class="fw-bold mt-1 mb-0 text-success" id="total-trx">0</h2>
+        </div>
+      </div>
     </div>
 
-    <div class="card p-4 shadow-sm mb-4">
-      <h5>Catat Transaksi Penjualan</h5>
-      <form id="trx-form" class="row g-2">
-        <div class="col-md-5"><select id="trx-product" class="form-select" required></select></div>
-        <div class="col-md-4"><input type="number" id="trx-qty" class="form-control" placeholder="Jumlah beli" min="1" required></div>
-        <div class="col-md-3"><button type="submit" class="btn btn-primary w-100" style="background-color:#2563EB;">Simpan Transaksi</button></div>
-      </form>
+    <!-- Form Transaksi & Tambah Produk -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="card card-custom p-4 h-100">
+          <h5 class="fw-bold mb-3">Catat Transaksi Penjualan</h5>
+          <form id="trx-form" class="row g-3">
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Pilih Produk</label>
+              <select id="trx-product" class="form-select" required></select>
+            </div>
+            <div class="col-8">
+              <label class="form-label small fw-semibold">Jumlah Beli (Qty)</label>
+              <input type="number" id="trx-qty" class="form-control" placeholder="Contoh: 2" min="1" required>
+            </div>
+            <div class="col-4 d-flex align-items-end">
+              <button type="submit" class="btn btn-primary btn-primary-custom w-100 fw-semibold">Simpan</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="card card-custom p-4 h-100">
+          <h5 class="fw-bold mb-3">Tambah Produk Baru</h5>
+          <form id="prod-form" class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Nama Produk</label>
+              <input type="text" id="prod-name" class="form-control" placeholder="Teh Tarik" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-semibold">Kategori</label>
+              <select id="prod-cat" class="form-select">
+                <option value="Makanan">Makanan</option>
+                <option value="Minuman">Minuman</option>
+              </select>
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small fw-semibold">Harga (Rp)</label>
+              <input type="number" id="prod-price" class="form-control" placeholder="12000" min="500" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-semibold">Stok Awal</label>
+              <input type="number" id="prod-stock" class="form-control" placeholder="25" min="1" required>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <button type="submit" class="btn btn-outline-primary w-100 fw-semibold">Tambah</button>
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
 
-    <div class="card p-4 shadow-sm">
-      <h5>Daftar Produk</h5>
-      <table class="table table-striped mt-2">
-        <thead><tr><th>ID</th><th>Nama Produk</th><th>Harga</th><th>Stok</th></tr></thead>
-        <tbody id="product-table"></tbody>
-      </table>
+    <!-- Tabel Produk -->
+    <div class="card card-custom p-4">
+      <h5 class="fw-bold mb-3">Daftar Inventaris Produk</h5>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>ID</th>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th>Sisa Stok</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="product-table"></tbody>
+        </table>
+      </div>
     </div>
   </div>
+
   <script src="app.js"></script>
 </body>
 </html>
