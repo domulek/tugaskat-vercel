@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Anggota - SmartStock (Kelompok Imo)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+    .navbar-custom { background-color: #0F265C; }
+    .member-card { border: none; border-radius: 14px; box-shadow: 0 4px 14px rgba(15, 38, 92, 0.08); transition: transform 0.2s; }
+    .member-card:hover { transform: translateY(-4px); }
+    .avatar-circle {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: linear-gradient(135deg, #0F265C, #2563EB);
+      color: #FFFFFF; font-weight: 700; font-size: 1.35rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 14px auto;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom px-4 py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SMARTSTOCK</a>
+      <div class="navbar-nav ms-auto gap-2">
+        <a class="nav-link fw-semibold" href="index.html">Dashboard & Stok</a>
+        <a class="nav-link active fw-semibold" href="members.html">Profil Anggota</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container my-5">
+    <div class="text-center mb-5">
+      <span class="badge bg-primary px-3 py-2 mb-2">KELOMPOK IMO • KELAS IF-12-03</span>
+      <h2 class="fw-bold">Profil Tim Pengembang SmartStock</h2>
+      <p class="text-muted mb-0">Mata Kuliah Komputasi Awan dan Terdistribusi — Dosen: Cahyo Prihantoro</p>
+      <small class="text-muted">Program Studi S1 Teknik Informatika • Universitas Telkom</small>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="card member-card p-4 text-center h-100 bg-white">
+          <div class="avatar-circle">ND</div>
+          <h5 class="fw-bold mb-1">Nathan Domuli Pasaribu</h5>
+          <p class="text-primary fw-semibold small mb-2">NIM: 103112400170</p>
+          <span class="badge bg-light text-dark border mb-3">Cloud & Deployment Lead</span>
+          <p class="text-muted small mb-0">Konfigurasi GitHub, deployment PaaS Vercel, dan integrasi front-end SmartStock.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card member-card p-4 text-center h-100 bg-white">
+          <div class="avatar-circle">JA</div>
+          <h5 class="fw-bold mb-1">Jundi Amru Abbas Difaullah</h5>
+          <p class="text-primary fw-semibold small mb-2">NIM: 103112400143</p>
+          <span class="badge bg-light text-dark border mb-3">UI/UX & Front-End Designer</span>
+          <p class="text-muted small mb-0">Perancangan tata letak antarmuka responsif dan pengujian aksesibilitas domain.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card member-card p-4 text-center h-100 bg-white">
+          <div class="avatar-circle">YA</div>
+          <h5 class="fw-bold mb-1">Yunus Agus Anggara</h5>
+          <p class="text-primary fw-semibold small mb-2">NIM: 103112400175</p>
+          <span class="badge bg-light text-dark border mb-3">Security & Observability Analyst</span>
+          <p class="text-muted small mb-0">Analisis fitur Vercel (Firewall, Logs, Analytics) serta mitigasi risiko keamanan PaaS.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-3">
+        <div class="card member-card p-4 text-center h-100 bg-white">
+          <div class="avatar-circle">WF</div>
+          <h5 class="fw-bold mb-1">Wildan Filza Al Faiz</h5>
+          <p class="text-primary fw-semibold small mb-2">NIM: 103112400187</p>
+          <span class="badge bg-light text-dark border mb-3">Cloud Architecture Researcher</span>
+          <p class="text-muted small mb-0">Analisis perbandingan model layanan PaaS dan IaaS dalam komputasi awan.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="index.html" class="btn btn-primary px-4 py-2 fw-semibold" style="background-color:#2563EB;">
+        &larr; Kembali ke Aplikasi SmartStock
+      </a>
+    </div>
+  </div>
+</body>
+</html>
